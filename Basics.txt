@@ -1,0 +1,315 @@
+Retrieval-Augmented Generation.
+
+1. RETRIEVAL
+Find relevant information from external documents or databases.
+
+
+2. AUGMENTATION
+Combine the retrieved information with the user's question and add it to the prompt.
+
+
+3. GENERATION
+The LLM generates an answer using the provided context.
+
+---------------------------------------------------------------------------------
+
+Embeddings are numerical representations of data (text, images, audio, etc.)
+ in the form of vectors.
+
+In simple words, embeddings convert human-readable text into numbers so that 
+computers can understand and compare the meaning of different pieces of text.
+
+
+
+
+A vector is simply an ordered collection of numbers.
+
+For example:
+A = [0.2,\ 0.5,\ 0.8]
+
+This is a 3-dimensional vector because it contains three numerical values.
+
+Similarly, an embedding model can generate vectors with hundreds or thousands of
+ dimensions.
+
+For example:
+- Some models generate 384-dimensional embeddings.
+- Some generate 768-dimensional embeddings.
+- Others generate 1536-dimensional embeddings.
+
+Each dimension contributes to the numerical representation of the input's meaning.
+
+
+
+
+
+
+Embedding models 
+are machine learning models that convert text, images, or other data into 
+numerical vectors (embeddings) that capture their semantic meaning.
+
+Popular Embedding Models
+
+Model         	         Provider	            Description
+text-embedding-3-small	 OpenAI	                Efficient text embedding model.
+text-embedding-3-large	 OpenAI	                Higher-capacity embedding model.
+all-MiniLM-L6-v2	     Sentence Transformers	Lightweight model for semantic similarity.
+BAAI/bge-small-en-v1.5	 BAAI	                Compact model for semantic search.
+nomic-embed-text	     Nomic	                Embedding model commonly used locally.
+
+
+Types of Embedding Models
+
+1. Text Embeddings: Convert text into numerical vectors.
+2. Image Embeddings: Represent images as numerical vectors.
+3. Multimodal Embeddings: Represent multiple data types, such as text and images, in a shared embedding space.
+
+
+Important Points
+- Convert data into numerical vectors.
+- Capture semantic meaning and relationships.
+- Help perform similarity searches.
+- Used with vector databases in RAG applications.
+- Can be hosted locally or accessed through APIs.
+
+Embedding models convert information into vectors, while LLMs use information to 
+generate human-like responses.
+
+-----------------------------------------------------------------------------------
+
+
+A Vector Database is a specialized database that stores, manages, and searches 
+high-dimensional numerical vectors (embeddings).
+
+It helps retrieve information based on semantic similarity rather than just 
+exact keyword matching.
+
+In RAG, documents are converted into embeddings. These embeddings need to be stored 
+somewhere so that we can efficiently search for relevant information when a user
+ asks a question.
+
+
+A vector database helps us:
+- Store document embeddings.
+- Search for semantically similar vectors.
+- Retrieve relevant document chunks.
+- Store associated metadata, such as document names and page numbers.
+
+
+
+working :
+Documents / PDFs 
+-> Chunking (Divide documents into smaller pieces.)
+-> Embedding Model (Convert chunks into numerical vectors.)
+-> Vector Database (Store embeddings, text chunks and metadata.)
+-> User Query → Embedding → Similarity Search
+-> Retrieve Relevant Chunks → LLM → Answer
+
+
+
+
+Important Points to Remember
+
+1. Embedding models convert text into vectors.
+2. Vector databases store those vectors.
+3. Similarity search finds relevant vectors.
+4. Retrieved document chunks are passed to the LLM.
+5. ChromaDB is a good starting point for learning practical RAG.
+
+Next topic: Similarity Search – how a vector database finds the most relevant 
+information using cosine similarity and other distance measures.
+
+----------------------------------------------------------------------------------
+
+             ┌──────────────────────────┐
+             │     DOCUMENT LOADING     │
+             │                          │
+             │ Collect data from PDFs,  │
+             │ DOCX, TXT, websites, etc.│
+             └────────────┬─────────────┘
+                          │
+                          ▼
+             ┌──────────────────────────┐
+             │        CHUNKING          │
+             │                          │
+             │ Split large documents    │
+             │ into smaller text chunks │
+             └────────────┬─────────────┘
+                          │
+                          ▼
+             ┌──────────────────────────┐
+             │    EMBEDDING GENERATION  │
+             │                          │
+             │ Convert each text chunk  │
+             │ into numerical vectors   │
+             └────────────┬─────────────┘
+                          │
+                          ▼
+             ┌──────────────────────────┐
+             │    VECTOR DATABASE       │
+             │                          │
+             │ Store embeddings, text   │
+             │ chunks and metadata      │
+             └────────────┬─────────────┘
+                          │
+                          │
+══════════════════════════╪════════════════════════════
+                          │
+                    USER QUERY
+                          │
+                          ▼
+             ┌──────────────────────────┐
+             │     QUERY EMBEDDING      │
+             │                          │
+             │ Convert the user's       │
+             │ question into a vector   │
+             └────────────┬─────────────┘
+                          │
+                          ▼
+             ┌──────────────────────────┐
+             │     SIMILARITY SEARCH    │
+             │                          │
+             │ Compare query vector     │
+             │ with stored vectors and  │
+             │ find relevant chunks     │
+             └────────────┬─────────────┘
+                          │
+                          ▼
+             ┌──────────────────────────┐
+             │    CONTEXT RETRIEVAL     │
+             │                          │
+             │ Retrieve the most        │
+             │ relevant document chunks │
+             └────────────┬─────────────┘
+                          │
+                          ▼
+             ┌──────────────────────────┐
+             │  CONTEXT AUGMENTATION    │
+             │                          │
+             │ Combine retrieved        │
+             │ context with user query  │
+             │ to create an enhanced    │
+             │ prompt                   │
+             └────────────┬─────────────┘
+                          │
+                          ▼
+             ┌──────────────────────────┐
+             │    LLM GENERATION        │
+             │                          │
+             │ LLM uses the question    │
+             │ and retrieved context    │
+             │ to generate an answer    │
+             └────────────┬─────────────┘
+                          │
+                          ▼
+             ┌──────────────────────────┐
+             │      FINAL RESPONSE      │
+             │                          │
+             │ Display the generated    │
+             │ answer to the user       │
+             └──────────────────────────┘
+
+1. Indexing Phase: 
+Document Loading → Chunking → Embedding Generation → Vector Database.
+
+2. Retrieval & Generation Phase: 
+User Query → Query Embedding → Similarity Search → Context Retrieval → Context Augmentation → LLM Generation → Final Response.
+
+-----------------------------------------------------------------------------------
+
+
+                 ┌──────────────────────────────┐
+                 │          USER INPUT          │
+                 │                              │
+                 │ Example: "How much revenue   │
+                 │            did we make?"     │
+                 └──────────────┬───────────────┘
+                                │
+                                ▼
+                 ┌──────────────────────────────┐
+                 │       EMBEDDING MODEL        │
+                 │                              │
+                 │ Convert the user query into  │
+                 │ a numerical vector.          │
+                 └──────────────┬───────────────┘
+                                │
+                                ▼
+                 ┌──────────────────────────────┐
+                 │          RETRIEVER           │
+                 │                              │
+                 │ Takes the query embedding    │
+                 │ and searches the Vector DB.  │
+                 └──────────────┬───────────────┘
+                                │
+                                ▼
+                 ┌──────────────────────────────┐
+                 │        VECTOR DATABASE       │
+                 │                              │
+                 │ Contains previously stored   │
+                 │ document embeddings and      │
+                 │ their corresponding chunks.  │
+                 └──────────────┬───────────────┘
+                                │
+                                ▼
+                 ┌──────────────────────────────┐
+                 │       COSINE SIMILARITY      │
+                 │                              │
+                 │ Compare the query vector     │
+                 │ with stored vectors to find  │
+                 │ semantically similar data.   │
+                 └──────────────┬───────────────┘
+                                │
+                                ▼
+                 ┌──────────────────────────────┐
+                 │       TOP 3 RELEVANT         │
+                 │          VECTORS             │
+                 │                              │
+                 │ Select the 3 most relevant   │
+                 │ vectors based on similarity. │
+                 └──────────────┬───────────────┘
+                                │
+                                ▼
+                 ┌──────────────────────────────┐
+                 │       TEXT MAPPING           │
+                 │                              │
+                 │ Map the retrieved vectors    │
+                 │ back to their corresponding  │
+                 │ original text chunks.        │
+                 └──────────────┬───────────────┘
+                                │
+                                ▼
+                 ┌──────────────────────────────┐
+                 │     TOP 3 TEXT CHUNKS        │
+                 │                              │
+                 │ Retrieve the actual text     │
+                 │ containing relevant          │
+                 │ information.                 │
+                 └──────────────┬───────────────┘
+                                │
+                                ▼
+                 ┌──────────────────────────────┐
+                 │     CONTEXT AUGMENTATION     │
+                 │                              │
+                 │ Combine the top 3 text       │
+                 │ chunks with the original     │
+                 │ user query.                  │
+                 └──────────────┬───────────────┘
+                                │
+                                ▼
+                 ┌──────────────────────────────┐
+                 │       LLM GENERATION         │
+                 │                              │
+                 │ LLM processes the augmented  │
+                 │ prompt and generates an      │
+                 │ answer using the context.    │
+                 └──────────────┬───────────────┘
+                                │
+                                ▼
+                 ┌──────────────────────────────┐
+                 │          OUTPUT              │
+                 │                              │
+                 │ Display the generated        │
+                 │ answer to the user.          │
+                 └──────────────────────────────┘
+
+--------------------------------------------------------------------------------
