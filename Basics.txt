@@ -313,3 +313,13 @@ User Query → Query Embedding → Similarity Search → Context Retrieval → C
                  └──────────────────────────────┘
 
 --------------------------------------------------------------------------------
+
+Chunks + Embedding Model -> langchain (vectors) 
+-> ChromaDB (Metadata + text) (vector -> mapped chunk)
+
+--------------------------------------------------------------------------------
+
+Question (turned itnro vector) -> similarity search 
+-> (top 3 vectors) (returns the mapped chunks)
+
+-----------------------------------------------------------------------------------

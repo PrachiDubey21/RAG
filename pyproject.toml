@@ -14,6 +14,7 @@ dependencies = [
     "langchain-community>=0.4.2",
     "langchain-core>=1.9.4",
     "langchain-google-genai>=4.6.0",
+    "pypdf>=7.4.0",
     "python-dotenv>=1.2.4",
     "stack-data>=0.6.3",
 ]
